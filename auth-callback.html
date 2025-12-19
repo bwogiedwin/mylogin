@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticating...</title>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 100px;">
+        <h2>Completing authentication...</h2>
+        <p>Please wait while we redirect you.</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const supabaseUrl = 'https://sjixnbjuvlazsqarrjju.supabase.co';
+        const supabaseAnonKey = 'sb_publishable_XyuUFco_0AxWJ_SPbNWX8Q_GCMiUKHy';
+        const supabase = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+        
+        // Handle the OAuth callback
+        async function handleAuthCallback() {
+            const { data, error } = await supabase.auth.getSession();
+            
+            if (error) {
+                console.error('Error:', error.message);
+                window.location.href = 'index.html';
+            } else if (data.session) {
+                // Successfully authenticated
+                window.location.href = 'dashboard.html';
+            }
+        }
+        
+        handleAuthCallback();
+    </script>
+</body>
+</html>
